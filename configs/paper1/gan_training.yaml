@@ -1,0 +1,35 @@
+# Recorded five-fold Grade-0 generator training configuration.
+# Run from the repository root after preparing experiments/data/processed/paper1_folds.
+mode: train
+dataroot: experiments/data/straightened/verse_all_straightened_256x256x64
+fold_root: experiments/data/processed/paper1_folds
+folds: all
+checkpoint_dir: experiments/outputs/fold_models
+model_name: paper1_generator
+direction: BtoA
+vert_class: normal
+normal_min_grade: 0
+normal_max_grade: 0
+batch_size: 64
+eval_batch_size: 5
+num_workers: 20
+n_epochs: 1200
+n_epochs_decay: 1000
+save_every: 20
+eval_every: 15
+no_flip: false
+no_validate_shapes: true
+lr: 0.0002
+beta1: 0.5
+lambda_L1: 50.0
+lambda_h: 1.0
+local_band_width: 70.0
+ct_l1_region: fixed_band
+height_source: head
+edge_loss_source: legacy_binary
+mask_gan_source: legacy_binary
+ignore_cam: true
+ct_intensity_mode: uint8
+ct_window_min: null
+ct_window_max: null
+gpu_ids: "0"

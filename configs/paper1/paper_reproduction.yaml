@@ -1,0 +1,274 @@
+# Downstream out-of-fold reconstruction sensitivity analysis. The primary
+# fully fold-local workflow is generated with configs/paper1/fold_generation/
+# paper_reproduction.yaml; see notes/reproduction_guide.md.
+repo_root: ${config_dir}/../..
+
+project:
+  name: paper1_pseudohealthy_value
+  seed: 42
+  output_root: ${repo_root}/experiments/outputs/evaluations/runs
+  strict: true
+
+paths:
+  grade_json: ${repo_root}/experiments/data/processed/verse_subject_research_ready_report_v4/vertebra_data_local_clean_revised_v4.json
+  real_mask_dir: ${repo_root}/experiments/data/straightened/verse_all_straightened_256x256x64/label
+  predefined_folds:
+    all: ${repo_root}/reproduction_reference/folds/verse_all_predefined_folds.json
+
+dataset_variants:
+  - name: straightened_256x256x64_huWindow_neg300_1200
+    enabled: true
+    role: primary
+    ct_dir: ${repo_root}/experiments/data/straightened/verse_all_straightened_256x256x64/CT
+    label_dir: ${repo_root}/experiments/data/straightened/verse_all_straightened_256x256x64/label
+    grade_json: ${repo_root}/experiments/data/processed/verse_subject_research_ready_report_v4/vertebra_data_local_clean_revised_v4.json
+    crop_shape: [256, 256, 64]
+    axes:
+      si_axis: 0
+      si_direction: inferior_to_superior
+      ap_axis: 1
+      ap_direction: anterior_to_posterior
+      lr_axis: 2
+      lr_direction: left_to_right
+    affine_policy: identity_ignore
+    spacing:
+      source: config
+      values: [1.0, 1.0, 1.0]
+      units: voxel
+    # The straightening command has already clipped HU to [-300, 1200] and
+    # mapped the saved crops to [0, 255]. Do not window these crops again.
+    ct_intensity:
+      hu_window: [-300, 1200]
+      output_range: [0, 255]
+      already_windowed: true
+    gan_2d_input:
+      slice_axis: 2
+      image_axes: [0, 1]
+      expected_hw: [256, 256]
+      incompatible_action: fail_with_clear_message
+
+mask_policy:
+  real_target_mode: target_id_from_case_id
+  fake_target_mode: auto_target_id_or_255
+  fake_target_allowed_modes:
+    - target_id_from_case_id
+    - value_255
+    - binary_nonzero
+    - largest_component_nonzero
+  largest_component_fallback_warn: true
+  never_use_all_nonzero_as_target: true
+
+pseudo_mask_sets:
+  - name: gan_dtr
+    method_family: gan
+    path: ${repo_root}/experiments/outputs/evaluations/runs/02_inference/fold_0_gan_dtr/label_fake
+    enabled: true
+    fake_target_policy: auto_target_id_or_255
+    fold_path_mode: record_fold
+  - name: gan_nir
+    method_family: gan
+    path: ${repo_root}/experiments/outputs/evaluations/runs/02_inference/fold_0_gan_nir/label_fake
+    enabled: true
+    fake_target_policy: auto_target_id_or_255
+    fold_path_mode: record_fold
+  - name: gan_crr
+    method_family: gan
+    path: ${repo_root}/experiments/outputs/evaluations/runs/02_inference/fold_0_gan_crr/label_fake
+    enabled: true
+    fake_target_policy: auto_target_id_or_255
+    fold_path_mode: record_fold
+
+features:
+  enabled:
+    - real_height
+    - original_healthivert_rhlv_svm
+    - real_height_plus_original_healthivert
+    - optimized_rhlv_svm
+    - robust_lr_rhlv_svm
+    - legacy_aux_rhlv_svm
+
+training:
+  enabled: true
+  execute: true
+  mode: fold_contained
+  gpu_ids: [0]
+  max_parallel_jobs: 1
+  fold_contained: true
+  checkpoints_dir: ${repo_root}/experiments/outputs/models
+
+training_presets:
+  gan_grade0_contextual_attention:
+    enabled: true
+    model_family: gan
+    dataset_variant: straightened_256x256x64_huWindow_neg300_1200
+    fold_contained: true
+    command_template: >-
+      biovertebra train-gan --dataroot {dataset_ct_label_root}
+      --grade_json {fold_train_grade_json}
+      --model_name {run_name}
+      --checkpoint_dir {checkpoints_dir}
+      --direction BtoA
+      --batch_size 64
+      --n_epochs 1200
+      --n_epochs_decay 1000
+      --normal_max_grade 0
+      --lambda_h 1
+      --ignore_cam
+      --eval_batch_size 5
+      --ct_intensity_mode uint8
+      --gpu_ids {gpu_id}
+    checkpoint_glob: "{checkpoints_dir}/{run_name}_epoch_2200.pth"
+    checkpoint_policy:
+      primary: final_epoch
+      fallback: final_epoch
+
+inference:
+  enabled: true
+  execute: true
+  methods:
+    gan_dtr:
+      command_template: >-
+        python -m biovertebra.evaluation.sagittal_eval
+        --model_path {checkpoint}
+        --input_ct {ct_dir}
+        --output_dir {output_dir}
+        --pipeline_mode DTR
+        --ignore_cam
+        --ngf 32
+        --failure_policy previous_fake
+        --save_gz
+        --ct_intensity_mode uint8
+    gan_nir:
+      command_template: >-
+        python -m biovertebra.evaluation.sagittal_eval
+        --model_path {checkpoint}
+        --input_ct {ct_dir}
+        --output_dir {output_dir}
+        --pipeline_mode NIR
+        --ignore_cam
+        --ngf 32
+        --failure_policy previous_fake
+        --save_gz
+        --ct_intensity_mode uint8
+    gan_crr:
+      command_template: >-
+        python -m biovertebra.evaluation.sagittal_eval
+        --model_path {checkpoint}
+        --input_ct {stage1_ct_dir}
+        --output_dir {output_dir}
+        --pipeline_mode CRR
+        --ignore_cam
+        --ngf 32
+        --failure_policy previous_fake
+        --save_gz
+        --ct_intensity_mode uint8
+
+evaluation:
+  protocols:
+    - predefined_cv5
+    - direct_binary_ge2
+  primary_protocol: predefined_cv5
+  cv_splits: 5
+  predefined_fold_key: all
+  primary_classifier: linear_svm_balanced
+  bootstrap_samples: 1000
+  feature_groups:
+    real_height:
+      - real_volume
+      - real_bbox_si
+      - real_bbox_ap
+      - real_bbox_lr
+      - real_height_all
+      - real_height_anterior
+      - real_height_middle
+      - real_height_posterior
+      - real_height_min
+      - real_height_max
+      - real_height_ratio_min_max
+      - real_height_anterior_posterior_ratio
+      - real_height_middle_end_ratio
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+    original_healthivert_rhlv_svm:
+      - original_pre_rhlv
+      - original_mid_rhlv
+      - original_post_rhlv
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+    real_height_plus_original_healthivert:
+      - real_volume
+      - real_bbox_si
+      - real_bbox_ap
+      - real_bbox_lr
+      - real_height_all
+      - real_height_anterior
+      - real_height_middle
+      - real_height_posterior
+      - real_height_min
+      - real_height_max
+      - real_height_ratio_min_max
+      - real_height_anterior_posterior_ratio
+      - real_height_middle_end_ratio
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+      - original_pre_rhlv
+      - original_mid_rhlv
+      - original_post_rhlv
+    optimized_rhlv_svm:
+      - optimized_pre_rhlv
+      - optimized_mid_rhlv
+      - optimized_post_rhlv
+      - optimized_focal_rhlv
+      - global_height_loss
+    robust_lr_rhlv_svm:
+      - rhlv_ant_mean
+      - rhlv_mid_mean
+      - rhlv_post_mean
+      - rhlv_sag_max
+      - rhlv_sag_p95
+      - rhlv_sag_top20_mean
+      - loss_A1
+      - loss_A2
+      - loss_M
+      - loss_P1
+      - loss_P2
+      - lr_left_loss_mean
+      - lr_center_loss_mean
+      - lr_right_loss_mean
+      - lr_max_loss
+      - lr_asymmetry_index
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+    legacy_aux_rhlv_svm:
+      - legacy_pre_rhlv
+      - legacy_mid_rhlv
+      - legacy_post_rhlv
+      - lr_asymmetry_index
+      - negative_loss_fraction
+      - fake_component_count
+      - fake_largest_component_fraction
+      - real_greater_than_fake_fraction
+      - fake_core_width
+      - n_valid_columns
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+  feature_group_classifiers:
+    real_height: [linear_svm_balanced]
+    original_healthivert_rhlv_svm: [linear_svm_balanced]
+    real_height_plus_original_healthivert: [linear_svm_balanced]
+    optimized_rhlv_svm: [linear_svm_balanced]
+    robust_lr_rhlv_svm: [linear_svm_balanced]
+    legacy_aux_rhlv_svm: [linear_svm_balanced]
+
+reporting:
+  make_plots: true
+  max_case_studies: 40
+  make_markdown_summary: true
+
+profiles:
+  default: {}

@@ -1,0 +1,36 @@
+# One-epoch five-fold integration test using `biovertebra make-training-sample`.
+# This checks fold discovery, patient-disjoint manifests, data loading, validation,
+# checkpoint naming, and one real optimization epoch; it is not a scientific run.
+mode: train
+dataroot: experiments/data/sample_5fold_training/straightened
+fold_root: experiments/data/sample_5fold_training/folds
+folds: all
+checkpoint_dir: experiments/outputs/sample_5fold_training
+model_name: sample_generator
+direction: BtoA
+vert_class: normal
+normal_min_grade: 0
+normal_max_grade: 0
+batch_size: 2
+eval_batch_size: 2
+num_workers: 0
+n_epochs: 1
+n_epochs_decay: 0
+save_every: 1
+eval_every: 1
+no_flip: false
+no_validate_shapes: false
+lr: 0.0002
+beta1: 0.5
+lambda_L1: 50.0
+lambda_h: 1.0
+local_band_width: 70.0
+ct_l1_region: fixed_band
+height_source: head
+edge_loss_source: legacy_binary
+mask_gan_source: legacy_binary
+ignore_cam: true
+ct_intensity_mode: uint8
+ct_window_min: null
+ct_window_max: null
+gpu_ids: "0"

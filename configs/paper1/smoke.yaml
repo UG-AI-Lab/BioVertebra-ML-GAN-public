@@ -1,0 +1,128 @@
+repo_root: ${config_dir}/../..
+
+project:
+  name: paper1_pseudohealthy_value
+  seed: 42
+  output_root: ${repo_root}/outputs/paper1/${profile}
+  strict: false
+
+synthetic:
+  enabled: true
+  n_cases: 12
+
+mask_policy:
+  real_target_mode: target_id_from_case_id
+  fake_target_mode: auto_target_id_or_255
+  largest_component_fallback_warn: true
+  never_use_all_nonzero_as_target: true
+
+paths:
+  grade_json: ${repo_root}/outputs/paper1/${profile}/synthetic_data/grades.json
+  real_mask_dir: ${repo_root}/outputs/paper1/${profile}/synthetic_data/real_masks
+  predefined_folds:
+    all: ${repo_root}/outputs/paper1/${profile}/synthetic_data/folds.json
+    thoracic: ${repo_root}/outputs/paper1/${profile}/synthetic_data/folds.json
+    lumbar: ${repo_root}/outputs/paper1/${profile}/synthetic_data/folds.json
+
+axes:
+  si_axis: 0
+  si_direction: inferior_to_superior
+  ap_axis: 1
+  ap_direction: anterior_to_posterior
+  lr_axis: 2
+  lr_direction: left_to_right
+
+pseudo_mask_sets:
+  - name: gan_lc_target_only
+    method_family: gan
+    path: ${repo_root}/outputs/paper1/${profile}/synthetic_data/pseudo_masks/gan_lc_target_only
+    enabled: true
+
+external_predictions: []
+
+features:
+  enabled:
+    - real_height
+    - central_rhlv
+    - focal_rhlv
+    - fused_counterfactual
+  rhlv:
+    si_axis: 0
+    ap_axis: 1
+    lr_axis: 2
+
+training:
+  enabled: false
+  mode: reuse_existing_outputs
+
+inference:
+  enabled: false
+
+evaluation:
+  protocols:
+    - predefined_cv5
+    - direct_binary_ge2
+  cv_splits: 3
+  predefined_fold_key: all
+  primary_classifier: linear_svm_balanced
+  secondary_classifiers: []
+  primary_metric: qwk
+  bootstrap_samples: 0
+  tasks:
+    - four_class
+    - fracture_ge1
+    - fracture_ge2
+  feature_groups:
+    real_height:
+      - real_volume
+      - real_bbox_si
+      - real_bbox_ap
+      - real_bbox_lr
+      - real_height_all
+      - real_height_anterior
+      - real_height_middle
+      - real_height_posterior
+      - real_height_min
+      - real_height_max
+      - real_height_ratio_min_max
+      - real_height_anterior_posterior_ratio
+      - real_height_middle_end_ratio
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+    central_rhlv:
+      - central_rhlv_all
+      - central_rhlv_anterior
+      - central_rhlv_middle
+      - central_rhlv_posterior
+      - central_rhlv_max
+      - central_height_loss_pct_max
+      - central_wedge_index
+      - central_biconcavity_index
+    focal_rhlv:
+      - focal_rhlv_max
+      - focal_rhlv_p95
+      - focal_rhlv_top_mean
+      - focal_area_frac_20
+      - focal_area_frac_25
+      - focal_area_frac_40
+      - focal_support_columns
+    fused_counterfactual:
+      - real_height_all
+      - real_height_anterior
+      - real_height_middle
+      - real_height_posterior
+      - real_height_ratio_min_max
+      - vertebra_level
+      - region_thoracic
+      - region_lumbar
+      - central_rhlv_max
+      - focal_rhlv_max
+      - focal_rhlv_p95
+      - pair_volume_deficit_pct
+      - pair_dice_3d
+
+reporting:
+  make_plots: true
+  max_case_studies: 0
+  make_markdown_summary: true

@@ -1,0 +1,35 @@
+# Complete raw-data-to-paper-results workflow. Paths are resolved relative to
+# this repository; normally only raw_data_root and fracture_labels need edits.
+repo_root: ${config_dir}/../..
+workspace_root: ${repo_root}/experiments
+run_root: ${workspace_root}/outputs/end_to_end
+
+raw_data_root: ${workspace_root}/data/raw/verse_all
+fracture_labels: ${raw_data_root}/Genant_Fractures_thoracolumbar_reference.csv
+predefined_folds: ${repo_root}/reproduction_reference/folds/verse_all_predefined_folds.json
+
+preprocessing:
+  cohort_config: ${repo_root}/biovertebra/preprocessing/verse/research_config.json
+  num_workers: 8
+  straighten_workers: 8
+
+training:
+  config: ${repo_root}/configs/paper1/gan_training.yaml
+  model_name: paper1_generator
+  folds: [0, 1, 2, 3, 4]
+  # Each fold is a separate process. With five GPUs, use [0,1,2,3,4] and 5.
+  # Inside each process the selected physical GPU is exposed as logical cuda:0.
+  gpu_ids: [0]
+  max_parallel_folds: 1
+
+generation:
+  config: ${repo_root}/configs/paper1/fold_generation/paper_reproduction.yaml
+  output_name: generated_paper1
+  gpu_id: 0
+  device: cuda:0
+  num_workers: 8
+  batch_size: 64
+
+evaluation:
+  run_dir: ${run_root}/evaluation
+  num_workers: 8

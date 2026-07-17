@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software and the associated manuscript."
+title: "BioVertebra-ML-GAN"
+type: software
+version: 0.1.0
+date-released: 2026-07-16
+license: MIT
+authors:
+  - family-names: "Maghsoudimehrabani"
+    given-names: "Mohammad"
+  - family-names: "Sykes"
+    given-names: "Edward R."
+repository-code: "https://github.com/UG-AI-Lab/BioVertebra-ML-GAN-public"
+url: "https://github.com/UG-AI-Lab/BioVertebra-ML-GAN-public"
+keywords:
+  - vertebral fracture grading
+  - computed tomography
+  - pseudo-healthy reconstruction
+  - morphometry
+  - conditional GAN
+preferred-citation:
+  type: article
+  title: "GAN-Derived Pseudo-Healthy References for CT Vertebral Fracture Grading: A Controlled Comparison With Observed-Height Morphometry"
+  authors:
+    - family-names: "Maghsoudimehrabani"
+      given-names: "Mohammad"
+    - family-names: "Sykes"
+      given-names: "Edward R."
+  year: 2026

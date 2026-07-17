@@ -1,0 +1,74 @@
+{
+  "paths": {
+    "input_dir": "experiments/data/raw/verse_all",
+    "genant_labels_file": "experiments/data/raw/verse_all/Genant_Fractures_thoracolumbar_reference.csv",
+    "output_dir": "experiments/data/processed/verse_subject_research_ready_report_v4",
+    "filtered_output_dir": "experiments/data/processed/verse_subject_ready",
+    "copy_filtered_dataset": true
+  },
+  "layout": {
+    "split_folder_names": ["01_training", "02_validation", "03_test"],
+    "rawdata_dirname": "rawdata",
+    "derivatives_dirname": "derivatives"
+  },
+  "label_file": {
+    "id_column_candidates": ["ID", "Id", "id", "verse_ID", "verse_id"],
+    "sheet_name": 0,
+    "csv_sep": "auto"
+  },
+  "filtering": {
+    "primary_model_vertebra_ids": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+    "mask_vertebra_ids_to_zero": [1, 2, 3, 4, 5, 6, 7, 25, 28],
+    "exclude_cervical_dominant_series": true,
+    "cervical_dominant_allowed_non_cervical_ids": [8, 9, 10],
+    "cervical_dominant_required_absent_ids": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+    "min_valid_primary_labels_to_keep_scan": 2,
+    "drop_scan_if_no_primary_vertebrae_in_mask": true,
+    "include_non_genant_codes_in_clean_json": false
+  },
+  "volume_cropping": {
+    "enabled": true,
+    "padding_voxels": 50,
+    "axes": [0, 1, 2]
+  },
+  "output": {
+    "layout": "series_dirs",
+    "copy_ctd_json": true,
+    "copy_raw_json": true,
+    "copy_snapshot_png": false,
+    "ct_suffix": ".nii.gz",
+    "seg_suffix": "_seg.nii.gz",
+    "ctd_suffix": "_ctd.json",
+    "json_key_style": "series_index"
+  },
+  "json_output": {
+    "enabled": true,
+    "filename": "vertebra_data_local_clean_revised_v4.json",
+    "split_name_map": {
+      "01_training": "train",
+      "02_validation": "val",
+      "03_test": "test"
+    }
+  },
+  "validation": {
+    "strict": true,
+    "fail_on_label_rows_without_discovered_scan": true,
+    "fail_on_unpaired_raw_ct": true,
+    "fail_on_duplicate_label_keys": true,
+    "fail_on_duplicate_discovered_label_keys": true,
+    "fail_on_non_gl_discovered_scans_without_label_row": false
+  },
+  "figures": {
+    "enabled": true,
+    "formats": ["png", "pdf"],
+    "dpi": 300,
+    "colors": {
+      "g0": "#C7D7E8",
+      "g1": "#8FBBD3",
+      "g2": "#4F93C0",
+      "g3": "#1F5F9B",
+      "accent": "#2F4858",
+      "excluded": "#B8B8B8"
+    }
+  }
+}

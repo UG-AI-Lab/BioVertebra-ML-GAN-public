@@ -1,0 +1,27 @@
+fold_generation:
+  name: paper1_fold_local_and_oof
+  fold_root: ./experiments/data/processed/paper1_folds
+  models_root: ./experiments/outputs/fold_models
+  base_name: paper1_generator
+  checkpoint: latest_net_G.pth
+  output_name: generated_paper1
+  label_json_name: labels.json
+  dataroot: ./experiments/data/straightened/verse_all_straightened_256x256x64
+  folds: all
+  splits: train,val,test
+  modes: DTR,NIR,CRR
+  device: cuda:0
+  ngf: 32
+  save_gz: true
+  failure_policy: previous_fake
+  ignore_cam: true
+  write_diffs: false
+  num_workers: 8
+  batch_size: 64
+  assembly_mode: symlink
+  crop_shape: [256, 256, 64]
+  dataset_variant: straightened_256x256x64_huWindow_neg300_1200
+  feature_workers: 8
+  continue_on_error: false
+  # Crops are already clipped from HU [-300,1200] and mapped to uint8 [0,255].
+  extra_eval_args: [--ct_intensity_mode, uint8]

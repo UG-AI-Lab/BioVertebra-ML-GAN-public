@@ -1,0 +1,34 @@
+name: biovertebra-ml
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+
+  # -----------------------------------------------------------------------
+  # OpenMP / BLAS conflict prevention (Windows + pip PyTorch):
+  #
+  # pip's PyTorch wheel bundles libiomp5md.dll (Intel OpenMP).
+  # conda-forge's MKL also installs libiomp5md.dll AND llvm-openmp installs
+  # libomp.dll. Windows loads all DLLs on PATH → two OpenMP runtimes →
+  # "OMP Error #15: Initializing libomp.dll, but found libiomp5md.dll".
+  #
+  # Solution: force conda-forge to use OpenBLAS (not MKL) for BLAS/LAPACK.
+  # Use an OpenBLAS-based environment to avoid loading competing OpenMP runtimes.
+  # -----------------------------------------------------------------------
+  - numpy>=1.26
+  - pandas>=2.2
+  - scipy>=1.12
+  - scikit-image>=0.22
+  - scikit-learn>=1.4
+  - matplotlib>=3.8
+  - pillow>=10.2
+  - requests>=2.31
+  - pyyaml>=6.0
+  - tqdm>=4.66
+  - openpyxl
+  - nibabel>=5.2
+  - simpleitk>=2.3
+  - opencv>=4.9
+  # PyTorch is intentionally excluded here.
+  # Install the build matching the local CPU/CUDA platform separately.
+  # See: https://pytorch.org/get-started/locally/
