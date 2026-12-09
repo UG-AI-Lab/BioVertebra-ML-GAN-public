@@ -89,7 +89,7 @@ Each job measures only the targets from that reference model's two excluded grou
 
 GAN jobs can run independently on separate GPUs by dividing the GAN list and choosing `--device cuda:N`; run each job only once at a time. CPU GAN inference is possible but is not recommended for the full bank. Shape jobs can run independently on CPU. Completed jobs are checked on rerun; an interrupted job can be rerun without invalidating the others. Different hardware/library builds can produce small inference differences near a mask threshold.
 
-### Reproduce the original feature comparison
+### Reproduce the 16-feature observed-baseline comparison
 
 ```bash
 python -m biovertebra.jbhi evaluate --prepared "$run/prepared" --jobs "$run/jobs" --output "$run/primary"

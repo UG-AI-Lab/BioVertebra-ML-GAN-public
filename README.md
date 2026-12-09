@@ -40,6 +40,9 @@ This repository accompanies *Morphometric Measurement and Pseudo-Healthy Referen
 
 - [Study reproduction](docs/jbhi-reproduction.md): prepare the VerSe cohort, generate held-out references, and reproduce the original and measurement-matched grading comparisons.
 - [Model release](https://github.com/UG-AI-Lab/BioVertebra-ML-GAN-public/releases/tag/paper1-jbhi-v2): 29 checkpoint files plus the demo checkpoint already in the repository. See the [checksums](reproduction_reference/jbhi/models.json) and [model card](MODEL_CARD.md).
+- [Cohort and folds](reproduction_reference/README.md): the scan manifest, vertebral target assignments, and study input checksums.
 - [Aggregate results](reproduction_reference/jbhi/results/): paired estimates, confusion counts, and the region-measurement and classifier sensitivity analyses.
+
+Use `biovertebra jbhi` for these analyses. The `reproduce-paper` command runs a separate, historical five-generator workflow and does not reproduce the results reported here.
 
 For research use. See the [software license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), and [VerSe example attribution](examples/verse/README.md#attribution-and-license). The full CT cohort, fracture ratings, and individual study predictions are not distributed here.

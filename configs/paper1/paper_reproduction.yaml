@@ -1,6 +1,5 @@
-# Downstream out-of-fold reconstruction sensitivity analysis. The primary
-# fully fold-local workflow is generated with configs/paper1/fold_generation/
-# paper_reproduction.yaml; see notes/reproduction_guide.md.
+# Evaluation configuration for the historical five-generator workflow.
+# For the JBHI cross-fitting analysis, see docs/jbhi-reproduction.md.
 repo_root: ${config_dir}/../..
 
 project:

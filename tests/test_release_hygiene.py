@@ -65,7 +65,7 @@ def test_grade_free_fold_manifest() -> None:
     assert all(isinstance(case_id, str) and case_id for case_id in folds)
 
 
-def test_paper_config_uses_final_readouts_and_public_fold_manifest() -> None:
+def test_historical_config_preserves_readouts_and_public_fold_manifest() -> None:
     path = REPO_ROOT / "configs/paper1/paper_reproduction.yaml"
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert config["features"]["enabled"] == [

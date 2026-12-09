@@ -1,7 +1,8 @@
-"""Isolated orchestration for the complete Paper 1 reproduction workflow.
+"""Orchestration for the historical five-generator workflow.
 
 Scientific work remains in the existing subcommands.  This module only builds
 their commands, records durable state, and captures per-stage logs.
+Use `biovertebra.jbhi` for the 30-generator JBHI study instead.
 """
 
 from __future__ import annotations
@@ -601,7 +602,10 @@ def print_plan(plan: ReproductionPlan, selected: list[str]) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run the complete resumable Paper 1 workflow.")
+    parser = argparse.ArgumentParser(
+        description="Run the historical five-generator workflow. "
+        "For the JBHI study, use python -m biovertebra.jbhi."
+    )
     parser.add_argument("--config", required=True, help="End-to-end YAML configuration.")
     parser.add_argument("--resume", action="store_true", help="Skip verified completed stages and retry failed stages.")
     parser.add_argument("--force", action="store_true", help="Rerun selected stages even if their outputs exist.")
