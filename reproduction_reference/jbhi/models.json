@@ -1,0 +1,673 @@
+{
+  "archive": {
+    "bytes": 428253349,
+    "file": "paper1-gan-checkpoints-v2.tar.gz",
+    "sha256": "ea831c6ec798ab0f3f0ce1b3f2d6d583eb1594d9ae169da9117d541598ac7867"
+  },
+  "demo_checkpoint": "seed_42_exclude_1_2.pth",
+  "format": "biovertebra-paper1-gan-bank-v2",
+  "models": [
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        1
+      ],
+      "file": "seed_42_exclude_0_1.pth",
+      "fitting_folds": [
+        2,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "6188e85dfd95c528fbfe57392dc512dbff6924b91416c77fd6978132cbd4c682"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        2
+      ],
+      "file": "seed_42_exclude_0_2.pth",
+      "fitting_folds": [
+        1,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "2356bbcc51b3400a15c42261d5e2824d29c81465bd67f9c49fc27800b60af89c"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        3
+      ],
+      "file": "seed_42_exclude_0_3.pth",
+      "fitting_folds": [
+        1,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "26955aa4ebefcabcaf6c657f068fef49e42c0cfeb80b63a4c2daf03fa909d21e"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        4
+      ],
+      "file": "seed_42_exclude_0_4.pth",
+      "fitting_folds": [
+        1,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "72ba5b83cf96aef4ba3a07e097c5a8a0ab033536a7f0e3316d8f8ecc48a540d0"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        2
+      ],
+      "file": "seed_42_exclude_1_2.pth",
+      "fitting_folds": [
+        0,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "cb98649d80dcb66244483d2b71eb9b190218ff626632d063989e333a017e3bc2"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        3
+      ],
+      "file": "seed_42_exclude_1_3.pth",
+      "fitting_folds": [
+        0,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "9b19fd04fcaf5996c865f4dfda7d9d4b9d562246a7ce3a3dfc63df94a3609638"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        4
+      ],
+      "file": "seed_42_exclude_1_4.pth",
+      "fitting_folds": [
+        0,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "952f2f79413fa8ab39eff69de82ba4ce2eef526a2b01df6eb7cb4bfd2755e258"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        3
+      ],
+      "file": "seed_42_exclude_2_3.pth",
+      "fitting_folds": [
+        0,
+        1,
+        4
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "00f2cf3d144434d8e7bff985c4a7bf64bd5d965b7a1bac0f1f29118f88574950"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        4
+      ],
+      "file": "seed_42_exclude_2_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        3
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "214c2f2eda7ba57f02488cf84efc1e026cfc90a6bd0f188d5d24b52e5d7ad567"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        3,
+        4
+      ],
+      "file": "seed_42_exclude_3_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "gan",
+      "seed": 42,
+      "sha256": "525786217d0db3127331ad199625e2f78fc37ef1dbd87f865ce989413e31aa88"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        1
+      ],
+      "file": "seed_43_exclude_0_1.pth",
+      "fitting_folds": [
+        2,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "7263824be2db4d0a0ab82bf82f413305d2416b77d468de30d3418054268384ef"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        2
+      ],
+      "file": "seed_43_exclude_0_2.pth",
+      "fitting_folds": [
+        1,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "3db64ba806ac126417c43efdc4523ef1e16ae0d50d2e933e5d3f68fc1413b1a2"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        3
+      ],
+      "file": "seed_43_exclude_0_3.pth",
+      "fitting_folds": [
+        1,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "1f345ee817f67244e184781e0bcc03a679999dd7587d2006c828e9d5d41d5e45"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        4
+      ],
+      "file": "seed_43_exclude_0_4.pth",
+      "fitting_folds": [
+        1,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "87554feb98d157a52561177cec2fafbe7aa66aee9dca5c90a51d0db08c463c23"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        2
+      ],
+      "file": "seed_43_exclude_1_2.pth",
+      "fitting_folds": [
+        0,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "c9ec68825237376b182d286060e994c6fc7733164c087bfa60b034449d7020e3"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        3
+      ],
+      "file": "seed_43_exclude_1_3.pth",
+      "fitting_folds": [
+        0,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "b074a86a4eeaa06246148b8f15edea07a39cc7b2991430c4a586420a9fdd070d"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        4
+      ],
+      "file": "seed_43_exclude_1_4.pth",
+      "fitting_folds": [
+        0,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "ab1d403e5d71f548f5173257b7b1e92a0c096a06d565975be83563756c083e27"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        3
+      ],
+      "file": "seed_43_exclude_2_3.pth",
+      "fitting_folds": [
+        0,
+        1,
+        4
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "49d4e0732df1f17244e7864fd218c733f49576d6a8a59d8126a3934a38d20045"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        4
+      ],
+      "file": "seed_43_exclude_2_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        3
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "ed9b75b8caceb42d1fbac2be9018f02ac09d059a20694322bc7f96ef3d7dd4b0"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        3,
+        4
+      ],
+      "file": "seed_43_exclude_3_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "gan",
+      "seed": 43,
+      "sha256": "858131ab8a040552527f1225bf05b7a3e677123e6d8441b921258a1c359f711a"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        1
+      ],
+      "file": "seed_44_exclude_0_1.pth",
+      "fitting_folds": [
+        2,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "550e4c593009141e78e4b5b99498b2200c7e5b2335b28818d70b0d1bbd0036f5"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        2
+      ],
+      "file": "seed_44_exclude_0_2.pth",
+      "fitting_folds": [
+        1,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "a895a5f90ec261a5459b5a7e641ec86145af5e706ff31d8db1f409f06753cb04"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        3
+      ],
+      "file": "seed_44_exclude_0_3.pth",
+      "fitting_folds": [
+        1,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "38e24b2b5632dbaf5c0a13e617d5b552aebaf97e00b9ab5896ca7b5b577b3985"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        0,
+        4
+      ],
+      "file": "seed_44_exclude_0_4.pth",
+      "fitting_folds": [
+        1,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "def401bd7773c8ad0f32abd18c96da83a1ce4b54484edb0c4348f4edb5375c92"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        2
+      ],
+      "file": "seed_44_exclude_1_2.pth",
+      "fitting_folds": [
+        0,
+        3,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "bbd206740be240b04b5f42a14e689b344ab88e3c20f3f1808afd12cd343a4479"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        3
+      ],
+      "file": "seed_44_exclude_1_3.pth",
+      "fitting_folds": [
+        0,
+        2,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "62ac821e431cd31a9e00d031bd5769c84d8601b48e20fb42b8d8c5efc4764378"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        1,
+        4
+      ],
+      "file": "seed_44_exclude_1_4.pth",
+      "fitting_folds": [
+        0,
+        2,
+        3
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "fcdcce3c48c62b40d302dab352783ad976fca729f3bf92fbaf92d570a0c61b16"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        3
+      ],
+      "file": "seed_44_exclude_2_3.pth",
+      "fitting_folds": [
+        0,
+        1,
+        4
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "d1da7a74f7618fd6084d731c7de88873e9d81ac42e89889aa6920c495bc52acd"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        2,
+        4
+      ],
+      "file": "seed_44_exclude_2_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        3
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "0ee732b858042b197b7b00a60fed97caec5a5c1218df93a7ccef5a60dbd5d7a7"
+    },
+    {
+      "bytes": 15964274,
+      "epochs": 2200,
+      "excluded_folds": [
+        3,
+        4
+      ],
+      "file": "seed_44_exclude_3_4.pth",
+      "fitting_folds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "gan",
+      "seed": 44,
+      "sha256": "8cdc9f65bc6b919ea1e1d673ce4f15c6bbcc46175215afac0d78de899cd3dfb6"
+    }
+  ],
+  "statistical_shape": [
+    {
+      "bytes": 1141915,
+      "excluded_folds": [
+        0,
+        1
+      ],
+      "file": "sdf_exclude_0_1.npz",
+      "fitting_folds": [
+        2,
+        3,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "44e3bfa6969893a7069c6eab03d09d41bef0116f0f3ca8cc6df45b358c850244"
+    },
+    {
+      "bytes": 1111694,
+      "excluded_folds": [
+        0,
+        2
+      ],
+      "file": "sdf_exclude_0_2.npz",
+      "fitting_folds": [
+        1,
+        3,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "b552a77566be69b01273af734e56cdea4ac670c5c8ed607f410f5e519b5a3d85"
+    },
+    {
+      "bytes": 1143182,
+      "excluded_folds": [
+        0,
+        3
+      ],
+      "file": "sdf_exclude_0_3.npz",
+      "fitting_folds": [
+        1,
+        2,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "9681d4fc07b4df6eea2d473a67238ef21096173361872cf198c61622ba4572c4"
+    },
+    {
+      "bytes": 1125169,
+      "excluded_folds": [
+        0,
+        4
+      ],
+      "file": "sdf_exclude_0_4.npz",
+      "fitting_folds": [
+        1,
+        2,
+        3
+      ],
+      "kind": "statistical_shape",
+      "sha256": "2cc2ce04acc6ec63bc30f8b69c343c37349878fd30aa7938f02608b678cf1221"
+    },
+    {
+      "bytes": 1113497,
+      "excluded_folds": [
+        1,
+        2
+      ],
+      "file": "sdf_exclude_1_2.npz",
+      "fitting_folds": [
+        0,
+        3,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "57f74a35d222be91cc572786d0e316bbabf48da8f98d2161f1f55ab1e2580a76"
+    },
+    {
+      "bytes": 1140974,
+      "excluded_folds": [
+        1,
+        3
+      ],
+      "file": "sdf_exclude_1_3.npz",
+      "fitting_folds": [
+        0,
+        2,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "e21ccbff7ba3cfa4861b90c8f50a43a5aa3de770e6e0ee8efcdb8ec8d5c05b84"
+    },
+    {
+      "bytes": 1125823,
+      "excluded_folds": [
+        1,
+        4
+      ],
+      "file": "sdf_exclude_1_4.npz",
+      "fitting_folds": [
+        0,
+        2,
+        3
+      ],
+      "kind": "statistical_shape",
+      "sha256": "3ea20e11fb0e2caeb4f91fe030b446140f5c7f09f844a114387f6ba0d3fb6459"
+    },
+    {
+      "bytes": 1109170,
+      "excluded_folds": [
+        2,
+        3
+      ],
+      "file": "sdf_exclude_2_3.npz",
+      "fitting_folds": [
+        0,
+        1,
+        4
+      ],
+      "kind": "statistical_shape",
+      "sha256": "9918ba05a688d74d47cccd0e3d8b713a653421f68a636759fee60600bd68cb96"
+    },
+    {
+      "bytes": 1097902,
+      "excluded_folds": [
+        2,
+        4
+      ],
+      "file": "sdf_exclude_2_4.npz",
+      "fitting_folds": [
+        0,
+        1,
+        3
+      ],
+      "kind": "statistical_shape",
+      "sha256": "909178f73b06cf5271a09544f48ad2e5cb3c7769345e0f7854080204b503c019"
+    },
+    {
+      "bytes": 1123927,
+      "excluded_folds": [
+        3,
+        4
+      ],
+      "file": "sdf_exclude_3_4.npz",
+      "fitting_folds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "statistical_shape",
+      "sha256": "e2f84abaa69746a407b3eef495f28d6f4a2d4628974278a23ffc650d423bb604"
+    }
+  ]
+}

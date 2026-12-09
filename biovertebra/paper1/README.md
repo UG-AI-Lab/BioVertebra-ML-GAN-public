@@ -1,5 +1,7 @@
 # BioVertebra Counterfactual Evaluation Package (`biovertebra.paper1`)
 
+This subpackage documents the separate five-fold workflow. Use the [primary comparison guide](../../docs/jbhi-reproduction.md) to reproduce the study based on the 30 pair-excluded GANs.
+
 This sub-package implements the generative pseudo-healthy reference reconstruction and downstream morphometric evaluation workflows. It enables benchmarking observed vertebral height (Real-Height Morphometry Baseline) against five distinct GAN-derived relative height loss readouts under identical folds, classifier, and patient-paired bootstrap evaluation.
 
 ---
@@ -51,4 +53,4 @@ Run the synthetic downstream smoke test with:
 biovertebra paper1 --config configs/paper1/smoke.yaml --stage all
 ```
 
-The complete raw-data, five-fold GAN training, reconstruction, and evaluation sequence is documented in [`notes/reproduction_guide.md`](../../notes/reproduction_guide.md).
+The raw-data, five-fold GAN training, reconstruction, and evaluation sequence is documented in the [original workflow](../../notes/reproduction_guide.md).

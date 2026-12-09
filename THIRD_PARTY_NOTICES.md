@@ -12,5 +12,5 @@ copyright notices and license terms are preserved in `LICENSES/`.
 
 These notices apply to the identified third-party portions. The remaining
 original BioVertebra code is licensed under the repository's top-level MIT
-license. Dataset licenses are separate;
-no raw image dataset is redistributed by this repository.
+license. Dataset licenses are separate. The [bundled VerSe example](examples/verse/README.md)
+is distributed under CC BY-SA 4.0; the original image dataset is obtained from its authors.

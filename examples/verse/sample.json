@@ -1,0 +1,16 @@
+{
+  "case": "sub-verse007_19",
+  "case_fold": 1,
+  "checkpoint": {
+    "bytes": 15964274,
+    "sha256": "cb98649d80dcb66244483d2b71eb9b190218ff626632d063989e333a017e3bc2"
+  },
+  "decoded_crop_sha256": "1f9113d2369c4e0f6c3727232bab3c6a8451e3836cd3d4979cb2508916e55db0",
+  "excluded_folds": [
+    1,
+    2
+  ],
+  "model": "seed_42_exclude_1_2",
+  "preview_sagittal_index": 32,
+  "target_label": 19
+}

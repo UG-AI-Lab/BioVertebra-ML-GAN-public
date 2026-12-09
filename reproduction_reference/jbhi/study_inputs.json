@@ -1,0 +1,24 @@
+{
+  "axes": [
+    "superior_inferior",
+    "anteroposterior",
+    "left_right"
+  ],
+  "ct_window_hu": [
+    -300,
+    1200
+  ],
+  "decoded_crops_sha256": "e5974a25aa3df819cde67c135aa77a06e7c212963975226a5f3c08730c6b8c0b",
+  "feature_order_sha256": "cdcc9f7c3eb042606f35199f732c4014e14a838f77539c481d916bbee7756446",
+  "grades_sha256": "3bf2b7319bfcb2f170ed0508512a91503ce5d8a7b270fcc5ccebd19c23df88aa",
+  "native_series_sha256": "04182294c39bd1f0f7fe2d29f97c7e5271a5dcc05fc541313ceaba4d518b9e22",
+  "patient_folds_sha256": "8ef7102bc8cc6937e9dde8a3d94ecfc9e7cd4457c4f2fe5c51ef9f7133e700f7",
+  "patients": 307,
+  "shape": [
+    256,
+    256,
+    64
+  ],
+  "spacing_mm": 1,
+  "targets": 3598
+}

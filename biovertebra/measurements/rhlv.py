@@ -346,15 +346,23 @@ def _original_legacy_rhlv_with_opts(
     cfg: RHLVConfig,
     apply_scaling: bool,
     prefix: str,
+    *,
+    report_support: bool = False,
 ) -> dict[str, float]:
     # Find the non-zero slices along Axis 2 (the left-right or lateral axis) of the fake mask
     loc = np.where(fake > 0)[2]
     if loc.size == 0:
-        return {
+        out = {
             f"{prefix}_pre_rhlv": np.nan,
             f"{prefix}_mid_rhlv": np.nan,
             f"{prefix}_post_rhlv": np.nan,
         }
+        if report_support:
+            for region in ("anterior", "middle", "posterior"):
+                for mask in ("observed", "reference"):
+                    out[f"{mask}_{region}_height"] = np.nan
+                    out[f"{mask}_{region}_columns"] = 0
+        return out
 
     min_z = int(np.min(loc))
     max_z = int(np.max(loc))
@@ -457,11 +465,24 @@ def _original_legacy_rhlv_with_opts(
     post_fake = float(np.mean(post_fake_arr)) if post_fake_arr.size > 0 else 0.0
     post_real = float(np.mean(post_real_arr)) if post_real_arr.size > 0 else 0.0
 
-    return {
+    out = {
         f"{prefix}_pre_rhlv": _legacy_loss(pre_real, pre_fake),
         f"{prefix}_mid_rhlv": _legacy_loss(mid_real, mid_fake),
         f"{prefix}_post_rhlv": _legacy_loss(post_real, post_fake),
     }
+    if report_support:
+        for region, obs, ref, obs_cols, ref_cols in (
+            ("anterior", pre_real, pre_fake, pre_real_arr.size, pre_fake_arr.size),
+            ("middle", mid_real, mid_fake, mid_real_arr.size, mid_fake_arr.size),
+            ("posterior", post_real, post_fake, post_real_arr.size, post_fake_arr.size),
+        ):
+            out.update({
+                f"observed_{region}_height": obs,
+                f"reference_{region}_height": ref,
+                f"observed_{region}_columns": int(obs_cols),
+                f"reference_{region}_columns": int(ref_cols),
+            })
+    return out
 
 
 def _original_legacy_rhlv(real: np.ndarray, fake: np.ndarray, cfg: RHLVConfig) -> dict[str, float]:
