@@ -32,6 +32,19 @@ def test_unified_help_lists_public_workflows() -> None:
         assert command in result.stdout
 
 
+def test_historical_reproduction_help_points_to_jbhi() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "biovertebra", "reproduce-paper", "--help"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    help_text = " ".join(result.stdout.split())
+    assert "historical five-generator workflow" in help_text
+    assert "python -m biovertebra.jbhi" in help_text
+
+
 def test_source_checkout_reports_package_version() -> None:
     result = subprocess.run(
         [sys.executable, "-m", "biovertebra", "--version"],

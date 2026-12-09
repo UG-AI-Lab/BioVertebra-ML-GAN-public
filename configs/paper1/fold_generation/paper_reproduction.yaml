@@ -1,3 +1,5 @@
+# Generation configuration for the historical five-generator workflow.
+# For the JBHI cross-fitting analysis, see docs/jbhi-reproduction.md.
 fold_generation:
   name: paper1_fold_local_and_oof
   fold_root: ./experiments/data/processed/paper1_folds

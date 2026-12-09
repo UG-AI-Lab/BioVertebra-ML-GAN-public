@@ -59,7 +59,7 @@ COMMANDS = {
     "reproduce-paper": Command(
         "biovertebra.reproduce",
         "main",
-        "Run the original five-generator workflow.",
+        "Run the historical five-generator workflow (not the JBHI study).",
     ),
     "jbhi": Command(
         "biovertebra.jbhi.__main__",
@@ -69,7 +69,7 @@ COMMANDS = {
     "paper1": Command(
         "biovertebra.paper1.cli",
         "main",
-        "Run an individual Paper 1 audit, feature, evaluation, or report stage.",
+        "Run an audit, feature, evaluation, or report stage for the historical five-generator workflow.",
     ),
 }
 

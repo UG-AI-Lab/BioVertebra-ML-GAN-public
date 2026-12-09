@@ -1,5 +1,6 @@
-# Complete raw-data-to-paper-results workflow. Paths are resolved relative to
-# this repository; normally only raw_data_root and fracture_labels need edits.
+# Historical five-generator workflow, not the JBHI cross-fitting analysis.
+# See docs/jbhi-reproduction.md for the reported 30-generator results.
+# Paths are resolved relative to this repository.
 repo_root: ${config_dir}/../..
 workspace_root: ${repo_root}/experiments
 run_root: ${workspace_root}/outputs/end_to_end
