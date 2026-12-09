@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from biovertebra import __version__
 from biovertebra.cli import COMMANDS, main
 
 
@@ -40,7 +41,7 @@ def test_source_checkout_reports_package_version() -> None:
         check=False,
     )
     assert result.returncode == 0
-    assert result.stdout.strip() == "biovertebra 0.1.0"
+    assert result.stdout.strip() == f"biovertebra {__version__}"
 
 
 def test_prepare_folds_dispatches_through_unified_cli(tmp_path: Path) -> None:

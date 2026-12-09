@@ -1,0 +1,9 @@
+arm,true_grade,n,predicted_negative,predicted_positive
+level19,0,3397,3277,120
+level19,1,46,26,20
+level19,2,87,8,79
+level19,3,68,1,67
+matched19,0,3397,3276,121
+matched19,1,46,28,18
+matched19,2,87,7,80
+matched19,3,68,0,68

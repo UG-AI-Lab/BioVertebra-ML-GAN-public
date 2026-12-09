@@ -9,6 +9,10 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
 
     steps:
     - name: Checkout Code
@@ -23,17 +27,23 @@ jobs:
     - name: Install PyTorch (CPU)
       run: |
         python -m pip install --upgrade pip
-        pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+        pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cpu
 
     - name: Install Dependencies
       run: |
-        pip install -r requirements.txt
-        pip install -e ".[dev]"
+        pip install -e ".[dev]" -c reproduction_reference/jbhi/constraints.txt
 
     - name: Syntax Linting Check
       run: |
         python -m py_compile $(find biovertebra/ -name "*.py")
 
-    - name: Run End-to-End Synthetic Smoke Test
+    - name: Run test suite
       run: |
-        python -m pytest -q tests/test_release_hygiene.py tests/test_end_to_end.py
+        python -m pytest -q
+
+    - name: Run the bundled CPU example
+      run: |
+        python -m biovertebra.jbhi demo --output experiments/ci_demo
+        test -s experiments/ci_demo/reference_mask.nii.gz
+        test -s experiments/ci_demo/preview.png
+        test -s experiments/ci_demo/measurements.json

@@ -8,9 +8,9 @@ __pycache__/
 
 # data files
 *.csv
-!figures/figure_main_source_data.csv
-!figures/figure2_source_data.csv
-!reproduction_reference/results/*.csv
+!reproduction_reference/jbhi/results/*.csv
+!reproduction_reference/jbhi/results/revision/*.csv
+!reproduction_reference/jbhi/training/seed_42_exclude_1_2.csv
 #*.json
 *.zip
 datasets/

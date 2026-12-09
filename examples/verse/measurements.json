@@ -1,0 +1,45 @@
+{
+  "observed_reference_dice": 0.8144665461121158,
+  "observed_volume_mm3": 27281,
+  "preview_sagittal_index": 32,
+  "reference_volume_mm3": 30784,
+  "regional_heights": {
+    "anterior": {
+      "observed_columns": 148,
+      "observed_mm": 18.472972869873047,
+      "reference_columns": 130,
+      "reference_mm": 24.038461685180664,
+      "relative_loss": 0.23152432367227269
+    },
+    "middle": {
+      "observed_columns": 167,
+      "observed_mm": 17.17365264892578,
+      "reference_columns": 167,
+      "reference_mm": 22.82036018371582,
+      "relative_loss": 0.24744163728746865
+    },
+    "posterior": {
+      "observed_columns": 172,
+      "observed_mm": 20.627906799316406,
+      "reference_columns": 182,
+      "reference_mm": 24.901098251342773,
+      "relative_loss": 0.17160653868707978
+    }
+  },
+  "slice_processing": {
+    "collision": 14,
+    "collision_voxels": 304,
+    "empty_prediction": 0,
+    "exception": 0,
+    "exception_events": 0,
+    "localization_failure": 0,
+    "no_context": 0,
+    "not_attempted": 0,
+    "previous_fake": 0,
+    "raw_network_empty": 0,
+    "strict_zero": 0,
+    "total_slices": 44
+  },
+  "spacing_mm": 1,
+  "target_label": 19
+}

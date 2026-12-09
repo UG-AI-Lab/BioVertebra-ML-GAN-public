@@ -4,9 +4,9 @@ import argparse
 import importlib
 import sys
 from dataclasses import dataclass
-from importlib.metadata import PackageNotFoundError, version
 from typing import Callable
 
+from biovertebra import __version__
 
 @dataclass(frozen=True)
 class Command:
@@ -59,7 +59,12 @@ COMMANDS = {
     "reproduce-paper": Command(
         "biovertebra.reproduce",
         "main",
-        "Run the complete resumable raw-data-to-paper workflow.",
+        "Run the original five-generator workflow.",
+    ),
+    "jbhi": Command(
+        "biovertebra.jbhi.__main__",
+        "main",
+        "Run the VerSe demo or reproduce the pair-excluded primary analysis.",
     ),
     "paper1": Command(
         "biovertebra.paper1.cli",
@@ -69,15 +74,6 @@ COMMANDS = {
 }
 
 
-def _package_version() -> str:
-    try:
-        return version("BioVertebra-ML")
-    except PackageNotFoundError:
-        from biovertebra import __version__
-
-        return __version__
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="biovertebra",
@@ -85,7 +81,7 @@ def build_parser() -> argparse.ArgumentParser:
         epilog="Run 'biovertebra <command> --help' for command-specific options.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--version", action="version", version=f"%(prog)s {_package_version()}")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("command", nargs="?", choices=tuple(COMMANDS), help="Workflow command to run.")
     parser.add_argument("args", nargs=argparse.REMAINDER, help=argparse.SUPPRESS)
     lines = ["commands:"]
